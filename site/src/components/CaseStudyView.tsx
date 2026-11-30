@@ -38,7 +38,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
       </p>
 
       {/* Metadata bar */}
-      <dl className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#D5DEEC] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#D5DEEC]">
+      <dl className="mt-9 grid grid-cols-1 sm:grid-cols-3 border border-[#D5DEEC] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#D5DEEC]">
         <div className="p-4 sm:p-5">
           <dt className="font-mono text-[12px] text-[#4A5A70] uppercase">MY ROLE</dt>
           <dd className="mt-1.5 font-semibold text-[#0B1F3A] m-0 text-[15px]">
@@ -57,23 +57,34 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
             {caseStudy.status}
           </dd>
         </div>
-        <div className="p-4 sm:p-5">
-          <dt className="font-mono text-[12px] text-[#4A5A70] uppercase">LINKS</dt>
-          <dd className="mt-1.5 font-semibold text-[#0B1F3A] m-0 text-[15px] flex flex-wrap gap-3">
-            {caseStudy.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="text-accent hover:text-[#0B1F3A] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                {link.label}
-              </a>
-            ))}
-          </dd>
-        </div>
       </dl>
+
+      {/* Dedicated Links block */}
+      <section
+        aria-labelledby="case-study-links"
+        className="mt-4 border border-[#D5DEEC] bg-[#EEF4FF] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4"
+      >
+        <h2
+          id="case-study-links"
+          className="font-mono text-[12px] text-[#4A5A70] uppercase tracking-wider m-0 font-semibold"
+        >
+          Links
+        </h2>
+        <div className="flex flex-wrap gap-3">
+          {caseStudy.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              data-placeholder={link.placeholder ? "true" : undefined}
+              className="px-3.5 py-2 bg-white border border-[#D5DEEC] text-accent hover:text-[#0B1F3A] hover:border-accent focus-visible:border-accent font-semibold text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* Sprites display if present */}
       {caseStudy.sprites && (
@@ -163,39 +174,22 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
                         </thead>
                         <tbody>
                           {caseStudy.checks.rows.map((row, rIdx) => {
-                            const tr = (
-                              <tr
-                                key={row.check}
-                                className="border-t border-[#D5DEEC] hover:bg-[#EEF4FF]/50 transition-colors"
-                              >
-                                <td className="py-3 px-4">{row.check}</td>
-                                <td className="py-3 px-4">
-                                  {!prefersReducedMotion ? (
-                                    <motion.div
-                                      initial={{ scale: 0.9, opacity: 0 }}
-                                      whileInView={{ scale: 1, opacity: 1 }}
-                                      viewport={{ once: true }}
-                                      transition={{
-                                        duration: 0.35,
-                                        delay: rIdx * 0.08,
-                                      }}
-                                    >
-                                      <StatusTag
-                                        text={row.result}
-                                        variant={row.variant}
-                                      />
-                                    </motion.div>
-                                  ) : (
+                            if (prefersReducedMotion) {
+                              return (
+                                <tr
+                                  key={row.check}
+                                  className="border-t border-[#D5DEEC] hover:bg-[#EEF4FF]/50 transition-colors"
+                                >
+                                  <td className="py-3 px-4">{row.check}</td>
+                                  <td className="py-3 px-4">
                                     <StatusTag
                                       text={row.result}
                                       variant={row.variant}
                                     />
-                                  )}
-                                </td>
-                              </tr>
-                            );
-
-                            if (prefersReducedMotion) return tr;
+                                  </td>
+                                </tr>
+                              );
+                            }
 
                             return (
                               <motion.tr
@@ -212,10 +206,20 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
                               >
                                 <td className="py-3 px-4">{row.check}</td>
                                 <td className="py-3 px-4">
-                                  <StatusTag
-                                    text={row.result}
-                                    variant={row.variant}
-                                  />
+                                  <motion.div
+                                    initial={{ scale: 0.9, opacity: 0 }}
+                                    whileInView={{ scale: 1, opacity: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{
+                                      duration: 0.35,
+                                      delay: rIdx * 0.06,
+                                    }}
+                                  >
+                                    <StatusTag
+                                      text={row.result}
+                                      variant={row.variant}
+                                    />
+                                  </motion.div>
                                 </td>
                               </motion.tr>
                             );
@@ -223,6 +227,11 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
                         </tbody>
                       </table>
                     </div>
+                    {caseStudy.checks.notCheckedYet && (
+                      <p className="m-0 text-[15px] font-medium text-[#0B1F3A] bg-[#FFF1E0]/60 border border-[#D5DEEC] px-4 py-2.5">
+                        {caseStudy.checks.notCheckedYet}
+                      </p>
+                    )}
                     <p className="m-0 text-[15px] text-[#4A5A70]">
                       {caseStudy.checks.footnote}
                     </p>

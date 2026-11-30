@@ -45,6 +45,7 @@ export const AnimatedHeroB: React.FC<AnimatedHeroBProps> = ({
               href={profile.resumePath}
               target="_blank"
               rel="noopener noreferrer"
+              data-placeholder={!hasResumePdf ? "true" : undefined}
               className="px-5 py-3.5 border-2 border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white text-[#0B1F3A] font-semibold text-[16px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               {resumeLabel}
@@ -123,7 +124,7 @@ export const AnimatedHeroB: React.FC<AnimatedHeroBProps> = ({
         >
           <a
             href="#work"
-            className="px-6 py-4 bg-accent hover:bg-accent-hover text-white font-semibold text-[16px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 hover:-translate-y-0.5"
+            className="px-6 py-4 bg-accent hover:bg-accent-hover text-white font-semibold text-[16px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
           >
             See my work
           </a>
@@ -131,7 +132,8 @@ export const AnimatedHeroB: React.FC<AnimatedHeroBProps> = ({
             href={profile.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-3.5 border-2 border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white text-[#0B1F3A] font-semibold text-[16px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hover:-translate-y-0.5"
+            data-placeholder={!hasResumePdf ? "true" : undefined}
+            className="px-5 py-3.5 border-2 border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white focus-visible:bg-[#0B1F3A] focus-visible:text-white text-[#0B1F3A] font-semibold text-[16px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hover:-translate-y-0.5 focus-visible:-translate-y-0.5"
           >
             {resumeLabel}
           </Link>

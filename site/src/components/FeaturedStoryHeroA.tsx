@@ -12,10 +12,10 @@ export const FeaturedStoryHeroA: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const codeLink =
-    arenaClimbCaseStudy.links.find((l) => l.label === "Code")?.href ||
+    arenaClimbCaseStudy.links.find((l) => l.label.startsWith("Code"))?.href ||
     "https://github.com/Jefferson2036-droid/is218-individual-game";
   const prLink =
-    arenaClimbCaseStudy.links.find((l) => l.label.toLowerCase().includes("pull request"))?.href ||
+    arenaClimbCaseStudy.links.find((l) => l.label.startsWith("PR #2"))?.href ||
     "https://github.com/Jefferson2036-droid/is218-individual-game/pull/2";
 
   return (
@@ -103,7 +103,7 @@ export const FeaturedStoryHeroA: React.FC = () => {
                 HOW I CHECKED IT
               </div>
               <div className="text-[17px] mt-1.5 text-[#22324A] leading-relaxed">
-                51 automated unit/integration tests passing; green GitHub Actions CI run on PR #2. Dashboard and account maintenance next.
+                54 automated unit, integration, and mobile browser tests passing; green GitHub Actions CI run on main. Dashboard and account maintenance in progress.
               </div>
             </div>
 
