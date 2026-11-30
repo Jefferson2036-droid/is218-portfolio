@@ -25,8 +25,8 @@ export const proofStrip: ProofStripData = {
   rows: [
     {
       skill: "Python",
-      proof: "Arena Climb game rules, opponent strategies, Flask match slice and tests (54 passed, CI green)",
-      proofLink: "https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/46523922510",
+      proof: "Arena Climb game rules, opponent strategies, Flask app with dashboard and account maintenance (62 tests passed, CI green)",
+      proofLink: "https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/46526685435",
       status: "SHOWN",
       variant: "done",
     },

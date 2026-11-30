@@ -45,7 +45,7 @@ export const arenaClimbCaseStudy: CaseStudy = {
     "A Knight / Archer / Wizard game where you climb ranks against a computer that reads your habits.",
   role: "Solo: research, decisions, checks (AI-assisted build)",
   stack: "Flask, Flask-Login, PostgreSQL / SQLite, pytest, Playwright, GitHub Actions",
-  status: "First slice built · 54 tests passing (CI green); dashboard & account maintenance in progress",
+  status: "Integrated build done · 62 tests passing (CI green)",
   links: [
     { label: "Code (GitHub)", href: "https://github.com/Jefferson2036-droid/is218-individual-game" },
     {
@@ -53,12 +53,12 @@ export const arenaClimbCaseStudy: CaseStudy = {
       href: "https://jefferson2036-droid.github.io/is218-individual-game/",
     },
     {
-      label: "Latest green CI run (#46523922510)",
-      href: "https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/46523922510",
+      label: "Latest green CI run (#46526685435)",
+      href: "https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/46526685435",
     },
     {
       label: "PR #2 (merged)",
-      href: "https://github.com/Jefferson2036-droid/is218-individual-game/pull/2",
+      href: "https://github.com/Jefferson2036-droid/is218-individual-game/pull/4",
     },
     {
       label: "Project record",
@@ -94,14 +94,15 @@ export const arenaClimbCaseStudy: CaseStudy = {
       heading: "What I built",
       content: [
         "What I decided and checked: I chose the quick-competitor audience, the Knight/Archer/Wizard theme, cutting coins and gear to keep scope focused, switching from FastAPI to Flask + Flask-Login for supported authentication, and using the Strategy pattern instead of a single procedural function. I reviewed the diffs and verified every claim below by running pytest and checking GitHub Actions.",
-        "Code written with AI assistance (Claude and Antigravity) for the Review 2 slice on main:",
+        "Code written with AI assistance (Claude and Antigravity) for the Review 2 slice and the Review 3 integrated build on main:",
       ],
       bullets: [
         "Authentication: sign up, sign in, and CSRF-protected POST-only sign out with Flask-Login, Werkzeug password hashing, and open-redirect validation on the next parameter.",
         "Server-decided best-of-5 matches: the browser sends only a pick with X-CSRFToken; the server validates picks, runs each round, and records rounds and finished matches.",
         "Opponent Strategy classes (RandomStrategy, WinStayLoseShiftStrategy, PredictorStrategy, ChampionStrategy) selected by rank.",
         "Saved results pages (/results and /results/<match_id>) so players can reopen past matches.",
-        "In progress (Review 3 PR not merged yet): private dashboard and account maintenance (display name and password change with session revocation).",
+        "Private dashboard (stars to next rank, wins, losses, streak, last 10 matches) and account maintenance: display name change and password change that signs out every other session.",
+        "Sessions that expire after 2 hours, and saves that count only once even if a pick is sent twice.",
       ],
     },
     {
@@ -133,14 +134,14 @@ export const arenaClimbCaseStudy: CaseStudy = {
         variant: "done",
       },
       {
-        check: "GitHub Actions CI workflow on main (54 pytest tests total)",
-        result: "GREEN (#46523922510)",
+        check: "GitHub Actions CI workflow on main (62 pytest tests total)",
+        result: "GREEN (#46526685435)",
         variant: "done",
       },
       {
-        check: "Private dashboard and account maintenance (Review 3 PR)",
-        result: "IN PROGRESS",
-        variant: "progress",
+        check: "Wrong password, second user's access, expired session, repeated save, password change signs out other sessions",
+        result: "PASSED · REVIEW 3",
+        variant: "done",
       },
       {
         check: "A/B playtest: does \"1 star to the next rank\" make classmates play again?",
@@ -154,12 +155,12 @@ export const arenaClimbCaseStudy: CaseStudy = {
       },
     ],
     notCheckedYet:
-      "Not checked yet: Review 3 dashboard and account maintenance (PR not merged yet), live deployed app URL, A/B playtest with classmates, and partner review.",
+      "Not checked yet: live deployed app URL, A/B playtest with real players, and partner review.",
     footnote: "Results come from the public project record in is218-individual-game. Anything not run says so.",
   },
   whatsNext: {
     content:
-      "Finish and merge the Review 3 PR for the private dashboard and account maintenance, deploy a live app URL, run the A/B playtest with classmates, and keep all checks green on every push.",
+      "Run the A/B playtest with real players, deploy a live app URL, act on a classmate's review, and keep all checks green on every push.",
     aiNote:
       "How AI helped: I used Claude to search sources, draft planning docs and mockups, and write early prototype/API code, and Antigravity for the Flask rebuild, Strategy pattern refactor, security fixes, and tests. I made the product and architecture choices, and every result above comes from a check that actually ran.",
   },
