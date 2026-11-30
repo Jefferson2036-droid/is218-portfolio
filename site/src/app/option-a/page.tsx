@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function HomeA() {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col w-full min-w-0">
       <aside
         aria-label="Archived layout option"
         className="bg-[#EEF4FF] border-b border-[#D5DEEC] text-[#0B1F3A] text-sm py-2.5 px-4"

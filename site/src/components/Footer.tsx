@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ hasResumePdf = false }) => {
   return (
     <footer
       id="contact"
-      className="max-w-[1200px] mx-auto px-6 pt-16 pb-12 flex flex-col gap-6"
+      className="w-full min-w-0 max-w-[1200px] mx-auto px-6 pt-16 pb-12 flex flex-col gap-6"
     >
       <h2 className="text-[40px] font-extrabold tracking-[-0.03em] text-[#0B1F3A]">
         Let&apos;s talk.

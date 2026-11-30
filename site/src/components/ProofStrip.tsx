@@ -10,7 +10,7 @@ export const ProofStrip: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="max-w-[1200px] mx-auto px-6 py-16 flex flex-col gap-6">
+    <section className="w-full min-w-0 max-w-[1200px] mx-auto px-6 py-16 flex flex-col gap-6">
       <div className="flex flex-wrap justify-between items-end gap-4">
         <h2 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.03em] text-[#0B1F3A]">
           {proofStrip.title}
@@ -26,7 +26,7 @@ export const ProofStrip: React.FC = () => {
         </p>
       </div>
 
-      <div className="overflow-x-auto border border-[#D5DEEC] bg-white">
+      <div className="w-full min-w-0 overflow-x-auto border border-[#D5DEEC] bg-white">
         <table className="w-full min-w-[640px] border-collapse text-[16px] text-left">
           <thead>
             <tr className="bg-[#0B1F3A] text-white">

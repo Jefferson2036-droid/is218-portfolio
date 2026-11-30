@@ -78,7 +78,7 @@ export const AnimatedHeroB: React.FC<AnimatedHeroBProps> = ({
   const easeOutBezier = [0.22, 1, 0.36, 1];
 
   return (
-    <section className="max-w-[1200px] mx-auto px-6 pt-16 pb-16 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 items-end">
+    <section className="w-full min-w-0 overflow-x-hidden max-w-[1200px] mx-auto px-6 pt-16 pb-16 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12 items-end">
       <div className="flex flex-col gap-6">
         <motion.p
           initial={{ opacity: 0, y: 12 }}

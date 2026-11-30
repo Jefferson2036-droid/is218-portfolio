@@ -19,7 +19,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.12 }}
-        className="flex-1 flex flex-col"
+        className="flex-1 flex flex-col w-full min-w-0"
       >
         {children}
       </motion.div>
@@ -34,7 +34,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="flex-1 flex flex-col"
+        className="flex-1 flex flex-col w-full min-w-0"
       >
         {children}
       </motion.div>

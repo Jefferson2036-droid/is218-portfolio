@@ -17,7 +17,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
   const easeOutBezier = [0.22, 1, 0.36, 1];
 
   return (
-    <main className="max-w-[1200px] mx-auto px-6 pt-12 pb-6">
+    <main className="w-full min-w-0 max-w-[1200px] mx-auto px-6 pt-12 pb-6">
       <Link
         href="/"
         className="font-semibold text-[15px] text-accent hover:text-[#0B1F3A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -146,7 +146,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
             >
               {animatedHeader}
 
-              <div className="flex flex-col gap-4 text-[18px] leading-relaxed text-[#22324A]">
+              <div className="min-w-0 flex flex-col gap-4 text-[18px] leading-relaxed text-[#22324A]">
                 {section.content.map((p, pIdx) => (
                   <p key={pIdx} className="m-0">
                     {p}

@@ -23,7 +23,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ hasResumePdf = false }) =>
       };
 
   return (
-    <main className="max-w-[1200px] mx-auto px-6 py-16">
+    <main className="w-full min-w-0 max-w-[1200px] mx-auto px-6 py-16">
       <Link
         href="/"
         className="font-semibold text-[15px] text-accent hover:text-[#0B1F3A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"

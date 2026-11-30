@@ -11,7 +11,7 @@ export default function HomeB() {
   const hasResumePdf = fs.existsSync(resumeFilePath);
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col w-full min-w-0">
       <AnimatedHeroB hasResumePdf={hasResumePdf} />
       <TwoAreasSection />
       <ProofStrip />
