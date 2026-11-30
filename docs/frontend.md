@@ -45,3 +45,6 @@ Colors: navy #0B1F3A text, blue #0A58E8 accent, pale blue #EEF4FF sections, rule
 
 ## Animation
 Specified in `AGENTS.md` (page-load headline rise, scroll reveals, drawing divider lines, hover/focus lift, page cross-fades, case-study row reveals; reduced-motion fallback; no parallax, bouncing or counters).
+
+## Why layout B
+I chose layout B ("Two areas") for the main home page because an early-career reviewer for applied data and AI roles spends about a minute scanning before deciding whether to open a project. Putting "Data & AI in a business setting" and "Customer-facing builds" side by side lets a reviewer in banking, consulting, or an AI company see both sides of my work right away without digging. Next to the headline, the blue "Right now" panel shows my current TD Bank role, my Arena Climb build status, and where Customer Studio stands in one glance. Each item uses plain, specific wording and links directly to the Arena Climb case study, the About page, or the Career Research Site so nothing feels buried. I kept layout A ("Featured story") archived at `/option-a/` for comparison in the project record instead of leaving a layout switcher on the public site.

@@ -25,14 +25,14 @@ export const proofStrip: ProofStripData = {
   rows: [
     {
       skill: "Python",
-      proof: "Arena Climb game rules, opponent strategies, Flask match slice and tests (51 passed, PR #2)",
-      proofLink: "https://github.com/Jefferson2036-droid/is218-individual-game/pull/2",
+      proof: "Arena Climb game rules, opponent strategies, Flask match slice and tests (54 passed, CI green)",
+      proofLink: "https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/46523922510",
       status: "SHOWN",
       variant: "done",
     },
     {
       skill: "Working with the people who use it",
-      proof: "TD Bank customer consultations; Customer Studio (in progress)",
+      proof: "TD Bank customer consultations; Customer Studio (starting, team forming)",
       proofLink: "/about/",
       status: "SHOWN",
       variant: "done",
@@ -46,14 +46,14 @@ export const proofStrip: ProofStripData = {
     },
     {
       skill: "Handling data responsibly",
-      proof: "TD Bank compliance and fraud procedures; Arena Climb privacy checks (planned)",
-      proofLink: "/about/",
+      proof: "TD Bank compliance and fraud procedures; Arena Climb auth, CSRF and open-redirect tests",
+      proofLink: "https://github.com/Jefferson2036-droid/is218-individual-game/blob/main/docs/project-record.md",
       status: "SHOWN",
       variant: "done",
     },
     {
       skill: "SQL and databases",
-      proof: "Coursework; Arena Climb PostgreSQL schema (in progress)",
+      proof: "Coursework; Arena Climb user, match and round database models (Flask-SQLAlchemy / PostgreSQL planned)",
       proofLink: "https://github.com/Jefferson2036-droid/is218-individual-game",
       status: "PARTIAL",
       variant: "experience",
@@ -67,7 +67,7 @@ export const proofStrip: ProofStripData = {
     },
     {
       skill: "Cloud data tools (AWS, Databricks, Snowflake)",
-      proof: "Not yet — next learning step",
+      proof: "Not yet: next learning step",
       status: "LEARNING",
       variant: "progress",
     },

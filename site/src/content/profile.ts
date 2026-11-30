@@ -32,6 +32,8 @@ export interface ProfileData {
   email: string;
   githubUrl: string;
   linkedinUrl: string;
+  portfolioRepoUrl: string;
+  gameResearchSiteUrl: string;
   resumePath: string;
   resumePlaceholder: string;
   researchSiteUrl: string;
@@ -59,12 +61,14 @@ export const profile: ProfileData = {
   tagline: "BUSINESS INFORMATION SYSTEMS · NJIT · CLASS OF DEC 2027",
   headline: "I build data and AI tools alongside the people who use them.",
   subheadline:
-    "Forward-deployed style: I start with the people who have the problem — bank customers, players, a client team — then build the tool, check that it works, and explain it plainly.",
+    "Forward-deployed style: I start with the people who have the problem (bank customers, players, a client team), then build the tool, check that it works, and explain it plainly.",
   homeASubtitle:
     "Associate Banker II at TD Bank · building web apps at NJIT · forward-deployed style.",
   email: "rodas5@outlook.com",
   githubUrl: "https://github.com/Jefferson2036-droid",
   linkedinUrl: "https://www.linkedin.com/in/jefferson-rodas",
+  portfolioRepoUrl: "https://github.com/Jefferson2036-droid/is218-portfolio",
+  gameResearchSiteUrl: "https://jefferson2036-droid.github.io/is218-individual-game/",
   resumePath: "/resume.pdf",
   resumePlaceholder: "[ADD résumé PDF]",
   researchSiteUrl: "/is218-portfolio/",
@@ -75,11 +79,11 @@ export const profile: ProfileData = {
     },
     {
       title: "Building Arena Climb",
-      description: "Flask first slice built with 51 tests passing and green CI",
+      description: "Flask slice built (54 tests passing, CI green); dashboard and account maintenance in progress",
     },
     {
       title: "Customer Studio (team)",
-      description: "A workflow built with a customer, in progress",
+      description: "Starting (team forming): simulated customer request, coordinator queue and handoff workflow",
     },
   ],
   tdResponsibility: {
@@ -134,5 +138,5 @@ export const profile: ProfileData = {
       },
     ],
   },
-  footerNote: "© 2026 Jefferson Rodas · Plainfield, NJ · English and Spanish · Site code on GitHub",
+  footerNote: "© 2026 Jefferson Rodas · Plainfield, NJ · English and Spanish ·",
 };
