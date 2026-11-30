@@ -1,5 +1,35 @@
 # Project record
 
+## Review 3 — Integrated Build
+- **Live site:** https://jefferson2036-droid.github.io/is218-portfolio/site/ (updated on merge to `main`)
+- **Pull request:** [Pull requests on GitHub](https://github.com/Jefferson2036-droid/is218-portfolio/pulls) (branch `review-3-integrated`; add PR link when opened)
+- **Automated check suite & workflow:** [site/tests/site-check.spec.ts](site/tests/site-check.spec.ts) (`npm run check`) and [.github/workflows/jekyll-gh-pages.yml](.github/workflows/jekyll-gh-pages.yml)
+- **Reader fit rationale:** [Why layout B](docs/frontend.md#why-layout-b)
+
+**Changed:** Built the integrated Review 3 portfolio on branch `review-3-integrated` (AI-assisted with Antigravity; Jefferson made the decisions):
+- Chose Layout B ("Two areas") for `/`; removed `LayoutSwitcher` from visible pages and kept `/option-a/` archived with an "Archived layout option" banner linking back to `/`.
+- Updated the Arena Climb case study (`/work/arena-climb/`) from `is218-individual-game/main/docs/project-record.md` (54 passing tests, latest green CI run [#46523922510](https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/46523922510), PR [#2](https://github.com/Jefferson2036-droid/is218-individual-game/pull/2), research site `https://jefferson2036-droid.github.io/is218-individual-game/`, repo link). Kept Review 3 private dashboard and account maintenance marked **in progress** because that PR is not merged yet. Distinguished what Jefferson decided and checked vs AI-assisted code in "What I built" and added an explicit "Not checked yet" line.
+- Rewrote Customer Studio (`/work/customer-studio/`) honestly as **"Starting — team forming"** with no invented teammates, stories, or results; describes only the simulated customer request -> coordinator queue -> handoff problem, Jefferson's planned role labeled "planned", and a "Not checked yet" line.
+- Added LinkedIn, GitHub, email, and résumé (`[ADD résumé PDF]` placeholder until `site/public/resume.pdf` is added) to the header, footer, and About page (`AboutView.tsx`), plus dedicated "Links" blocks on both case studies and portfolio repo / research site links in the footer.
+- Audited `site/src/content/` to remove unsupported claims, dead `#` links, and em dashes in body copy; added `PageTransition` (`AnimatePresence`, `< 300 ms`), `:focus-visible` parity with hover states, and fixed `StatusTag` scale reveal in `CaseStudyView.tsx` plus mobile `min-w-0` container rules to prevent 375 px horizontal overflow.
+- Added the `Why layout B` section to [docs/frontend.md](docs/frontend.md#why-layout-b).
+- Added Playwright check suite (`site/tests/site-check.spec.ts`, `site/tests/serve-export.mjs`, `site/playwright.config.ts`, `npm run check`) and wired it into `.github/workflows/jekyll-gh-pages.yml` before deploy.
+
+**Checked:**
+- `npm run build` (`next build` static export): PASSED (8/8 static pages generated across `/`, `/about`, `/option-a`, `/work/arena-climb`, `/work/customer-studio`).
+- `npm run check` (Playwright Chromium against static export, 5/5 passed in 23.4s):
+  - 375 px mobile viewport & 1280 px desktop viewport across all 5 routes: PASSED (`scrollWidth <= innerWidth`, zero broken images). Fixed an initial 375 px overflow (`690 > 375` on Home caused by flex-child `min-w-0` missing around `ProofStrip`).
+  - Keyboard Tab walk-through across all 5 routes: PASSED (every visible link/button reached with a visible `:focus-visible` outline/ring).
+  - Case study structure & Layout B rules: PASSED (no layout switcher, archived banner on `/option-a/`, exact headings `Links`, `Problem`, `Who it was for`, `What I built`, `How I checked it`, `What's next`, and `Not checked yet:` present).
+  - Internal link check: PASSED (`200` on `/is218-portfolio/`, `/is218-portfolio/site/`, `/is218-portfolio/site/about/`, `/is218-portfolio/site/work/arena-climb/`, `/is218-portfolio/site/work/customer-studio/`). Expected `[ADD]` placeholders logged (`[ADD résumé PDF]`, `Live app [ADD]`, `Team repo [ADD]`).
+  - External link check (informational, non-blocking): `[200]` on GitHub profile, `is218-portfolio`, `is218-individual-game`, PR `#2`, CI run `#46523922510`, `project-record.md`, and `https://jefferson2036-droid.github.io/is218-individual-game/`; `[999]` on `https://www.linkedin.com/in/jefferson-rodas` (bot protection).
+- Manual phone check on Jefferson's real phone at 375 px: NOT RUN (pending Jefferson's manual check).
+- Manual keyboard-only walk-through by Jefferson: NOT RUN (pending Jefferson's manual check).
+- Lighthouse accessibility & CLS audit: NOT RUN (Playwright automated overflow, keyboard tabbing, focus-ring, structure, and link checks ran instead).
+- Reader check ("Can a reader find my work, résumé and profile links?"): NOT RUN (pending peer/reviewer session).
+
+**Next:** Open and review the PR for `review-3-integrated`, run Jefferson's real-phone and manual keyboard-only checks, merge to `main` after approval, verify live deploy at `https://jefferson2036-droid.github.io/is218-portfolio/site/`, and add `site/public/resume.pdf` (without phone number or street address) plus Customer Studio repo/live links when ready.
+
 ## 2026-11-23 — Review 2: First Working Slice (portfolio draft)
 **Changed:** Built the first working portfolio slice in `site/` on branch `review-2-draft` using Next.js static export (`basePath: '/is218-portfolio/site'`). Implemented both layout options from shared data files (`site/src/content/`): Home Option B "Two areas" at `/` and Home Option A "Featured story" at `/option-a/`, connected with a top reviewer layout switcher. Built the Arena Climb case study at `/work/arena-climb/` with Field Notes headings (01 Problem through 05 What's next); updated content to reflect that the Flask first working slice is built (sign up, server-decided best-of-5 match, saved results you can reopen, sign out) with 51 tests passing and green GitHub Actions CI run, linked game repo pull request #2, and kept dashboard and account maintenance as next. Built the Customer Studio (team) placeholder at `/work/customer-studio/` labeled "In progress" with `[ADD]` markers; built About at `/about/` preserving the personal story placeholder. Added shared `BASE_PATH` constant in `site/src/content/config.ts` and prefixed all image sources with `BASE_PATH` across `FeaturedStoryHeroA`, `CaseStudyView`, and content files to ensure sprites never 404 under GitHub Pages static hosting. Implemented Framer Motion animations (headline rises, sliding Right Now panel, divider draw, card hover/focus lift, reduced-motion fallbacks). Updated `.github/workflows/jekyll-gh-pages.yml` to build both Jekyll (`/is218-portfolio/`) and Next.js (`/is218-portfolio/site/`) into a unified deployment. Linked research site `index.md` to the portfolio draft and portfolio footer back to the research site. AI-assisted build with Antigravity; decisions followed Jefferson's requirements in `AGENTS.md` and `docs/tasks/review-2-draft.md`.
 **Checked:**
