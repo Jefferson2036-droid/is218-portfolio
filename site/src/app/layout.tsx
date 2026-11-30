@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PageTransition } from "@/components/PageTransition";
 import fs from "fs";
 import path from "path";
 
@@ -35,7 +36,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#0B1F3A] font-sans antialiased selection:bg-accent selection:text-white">
         <Header hasResumePdf={hasResumePdf} />
-        <div className="flex-1">{children}</div>
+        <PageTransition>{children}</PageTransition>
         <Footer hasResumePdf={hasResumePdf} />
       </body>
     </html>

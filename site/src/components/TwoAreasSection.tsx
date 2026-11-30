@@ -58,10 +58,10 @@ export const TwoAreasSection: React.FC = () => {
                     const inner = (
                       <>
                         <div className="flex justify-between items-start gap-3 flex-wrap">
-                          <strong className="text-[18px] font-bold text-[#0B1F3A] group-hover:text-accent transition-colors flex items-center gap-1.5">
+                          <strong className="text-[18px] font-bold text-[#0B1F3A] group-hover:text-accent group-focus-visible:text-accent transition-colors flex items-center gap-1.5">
                             {project.title}
                             {project.href && (
-                              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1">
                                 →
                               </span>
                             )}
@@ -86,7 +86,7 @@ export const TwoAreasSection: React.FC = () => {
                             href={project.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group block p-5 sm:px-7 text-[#0B1F3A] no-underline hover:bg-[#EEF4FF]/40 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                            className="group block p-5 sm:px-7 text-[#0B1F3A] no-underline hover:bg-[#EEF4FF]/40 focus-visible:bg-[#EEF4FF]/40 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 hover:shadow-sm focus-visible:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           >
                             {inner}
                           </a>
@@ -96,7 +96,7 @@ export const TwoAreasSection: React.FC = () => {
                         <Link
                           key={project.id}
                           href={project.href}
-                          className="group block p-5 sm:px-7 text-[#0B1F3A] no-underline hover:bg-[#EEF4FF]/40 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          className="group block p-5 sm:px-7 text-[#0B1F3A] no-underline hover:bg-[#EEF4FF]/40 focus-visible:bg-[#EEF4FF]/40 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 hover:shadow-sm focus-visible:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
                           {inner}
                         </Link>

@@ -3,10 +3,27 @@
 import React from "react";
 import Link from "next/link";
 import { profile } from "@/content/profile";
+import { motion, useReducedMotion } from "framer-motion";
 
-export const AboutView: React.FC = () => {
+interface AboutViewProps {
+  hasResumePdf?: boolean;
+}
+
+export const AboutView: React.FC<AboutViewProps> = ({ hasResumePdf = false }) => {
+  const prefersReducedMotion = useReducedMotion();
+  const resumeLabel = hasResumePdf ? "Résumé (PDF)" : profile.resumePlaceholder;
+
+  const sectionAnim = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 18 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.2 },
+        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+      };
+
   return (
-    <main className="max-w-[1200px] mx-auto px-6 py-16">
+    <main className="w-full min-w-0 max-w-[1200px] mx-auto px-6 py-16">
       <Link
         href="/"
         className="font-semibold text-[15px] text-accent hover:text-[#0B1F3A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -26,8 +43,36 @@ export const AboutView: React.FC = () => {
         {profile.about.intro}
       </p>
 
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link
+          href={profile.resumePath}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-placeholder={!hasResumePdf ? "true" : undefined}
+          className="px-5 py-3 bg-accent hover:bg-accent-hover text-white font-semibold text-[15px] transition-all hover:-translate-y-0.5 focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+        >
+          {resumeLabel}
+        </Link>
+        <a
+          href={profile.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2.5 border-2 border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white focus-visible:bg-[#0B1F3A] focus-visible:text-white text-[#0B1F3A] font-semibold text-[15px] transition-all hover:-translate-y-0.5 focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          LinkedIn
+        </a>
+        <a
+          href={profile.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2.5 border-2 border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white focus-visible:bg-[#0B1F3A] focus-visible:text-white text-[#0B1F3A] font-semibold text-[15px] transition-all hover:-translate-y-0.5 focus-visible:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          GitHub
+        </a>
+      </div>
+
       {/* Experience */}
-      <section className="mt-14">
+      <motion.section {...sectionAnim} className="mt-14">
         <h2 className="mb-2 text-[32px] font-extrabold tracking-[-0.03em] text-[#0B1F3A]">
           Experience
         </h2>
@@ -56,10 +101,10 @@ export const AboutView: React.FC = () => {
             </article>
           ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* Education */}
-      <section className="mt-12">
+      <motion.section {...sectionAnim} className="mt-12">
         <h2 className="mb-2 text-[32px] font-extrabold tracking-[-0.03em] text-[#0B1F3A]">
           Education
         </h2>
@@ -90,10 +135,10 @@ export const AboutView: React.FC = () => {
             </article>
           ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* Skills / Tools / Languages Cards */}
-      <section className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <motion.section {...sectionAnim} className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-[#EEF4FF] border border-[#D5DEEC] p-6 shadow-sm">
           <div className="font-mono text-[13px] text-[#4A5A70] uppercase font-semibold">
             TOOLS I USE
@@ -118,7 +163,7 @@ export const AboutView: React.FC = () => {
             {profile.about.languages}
           </p>
         </div>
-      </section>
+      </motion.section>
     </main>
   );
 };

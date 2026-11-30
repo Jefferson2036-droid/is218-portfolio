@@ -3,6 +3,8 @@ node_modules/
 site/node_modules/
 site/.next/
 site/out/
+site/test-results/
+site/playwright-report/
 .venv/
 __pycache__/
 .pytest_cache/

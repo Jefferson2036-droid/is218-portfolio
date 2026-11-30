@@ -1,5 +1,7 @@
 import React from "react";
 import { AboutView } from "@/components/AboutView";
+import fs from "fs";
+import path from "path";
 
 export const metadata = {
   title: "About Jefferson Rodas",
@@ -8,5 +10,8 @@ export const metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutView />;
+  const resumeFilePath = path.join(process.cwd(), "public", "resume.pdf");
+  const hasResumePdf = fs.existsSync(resumeFilePath);
+
+  return <AboutView hasResumePdf={hasResumePdf} />;
 }
