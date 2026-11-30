@@ -2,7 +2,7 @@
 
 ## Review 3 — Integrated Build
 - **Live site:** https://jefferson2036-droid.github.io/is218-portfolio/site/ (updated on merge to `main`)
-- **Pull request:** [Pull requests on GitHub](https://github.com/Jefferson2036-droid/is218-portfolio/pulls) (branch `review-3-integrated`; add PR link when opened)
+- **Pull request:** [#3 Review 3: integrated build](https://github.com/Jefferson2036-droid/is218-portfolio/pull/3)
 - **Automated check suite & workflow:** [site/tests/site-check.spec.ts](site/tests/site-check.spec.ts) (`npm run check`) and [.github/workflows/jekyll-gh-pages.yml](.github/workflows/jekyll-gh-pages.yml)
 - **Reader fit rationale:** [Why layout B](docs/frontend.md#why-layout-b)
 
