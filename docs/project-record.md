@@ -17,7 +17,7 @@
 | Retry | Waiting for Sarosh to repeat the same task and comment on issue #4. |
 
 ### Reviewing a classmate
-I reviewed Sarosh Aboobakker's portfolio and his Bench & Bolt project in return, using his task list, and opened issues on his repositories.
+In return I am reviewing Sarosh Aboobakker's portfolio and his Bench & Bolt project with his task list; my issues on his repositories will be linked here.
 
 **Changed:** Résumé PDF and my own About introduction are live.
 **Checked:** Deploy checks green; résumé link opens on the live site.
