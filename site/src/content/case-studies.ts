@@ -45,7 +45,7 @@ export const arenaClimbCaseStudy: CaseStudy = {
     "A Knight / Archer / Wizard game where you climb ranks against a computer that reads your habits.",
   role: "Solo: research, decisions, checks (AI-assisted build)",
   stack: "Flask, Flask-Login, PostgreSQL / SQLite, pytest, Playwright, GitHub Actions",
-  status: "Integrated build done · 62 tests passing (CI green)",
+  status: "Finished · 63 tests passing (CI green) · peer reviewed",
   links: [
     { label: "Code (GitHub)", href: "https://github.com/Jefferson2036-droid/is218-individual-game" },
     {
@@ -53,18 +53,19 @@ export const arenaClimbCaseStudy: CaseStudy = {
       href: "https://jefferson2036-droid.github.io/is218-individual-game/",
     },
     {
-      label: "Latest green CI run (#46526685435)",
-      href: "https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/46526685435",
+      label: "Latest green CI run (#47880366659)",
+      href: "https://github.com/Jefferson2036-droid/is218-individual-game/actions/runs/47880366659",
     },
     {
-      label: "PR #2 (merged)",
-      href: "https://github.com/Jefferson2036-droid/is218-individual-game/pull/4",
+      label: "Peer review issue #5",
+      href: "https://github.com/Jefferson2036-droid/is218-individual-game/issues/5",
     },
     {
       label: "Project record",
       href: "https://github.com/Jefferson2036-droid/is218-individual-game/blob/main/docs/project-record.md",
     },
-    { label: "Live app [ADD]", href: "#", placeholder: true },
+    { label: "Change from peer review (PR #6)", href: "https://github.com/Jefferson2036-droid/is218-individual-game/pull/6" },
+    { label: "Try it: setup steps", href: "https://github.com/Jefferson2036-droid/is218-individual-game#run-it" },
   ],
   sprites: {
     images: [
@@ -112,6 +113,16 @@ export const arenaClimbCaseStudy: CaseStudy = {
     },
     {
       number: "05",
+      heading: "Peer review: issue, change, retry",
+      content: [
+        "Task I gave my classmate Sarosh, without coaching: create an account, finish a match, find the result again, change the display name, then make a second account and play again.",
+        "What happened: everything worked. Each account saw only its own matches, and the display-name change saved. His suggestion: explain how the ranking and star system works, so new players know how to progress (issue #5).",
+        "What I changed: I added a \"How climbing works\" panel to the dashboard (PR #6). It explains stars, the win-streak bonus, the rank ladder and that the computer gets smarter at each rank. It opens automatically for new players, and its rank names and star targets come straight from the game rules in the code, so the text cannot drift out of date. A new test checks it.",
+        "Retry: Sarosh repeats the same task and records the result on issue #5.",
+      ],
+    },
+    {
+      number: "06",
       heading: "What's next",
       content: [],
     },
@@ -134,8 +145,8 @@ export const arenaClimbCaseStudy: CaseStudy = {
         variant: "done",
       },
       {
-        check: "GitHub Actions CI workflow on main (62 pytest tests total)",
-        result: "GREEN (#46526685435)",
+        check: "GitHub Actions CI workflow on main (63 pytest tests total)",
+        result: "GREEN (#47880366659)",
         variant: "done",
       },
       {
@@ -144,23 +155,23 @@ export const arenaClimbCaseStudy: CaseStudy = {
         variant: "done",
       },
       {
-        check: "A/B playtest: does \"1 star to the next rank\" make classmates play again?",
-        result: "NOT RUN",
-        variant: "progress",
+        check: "Classmate peer review (issue #5) and fix (PR #6), with a test for the new panel",
+        result: "DONE",
+        variant: "done",
       },
       {
-        check: "Partner review and keyboard-only playtest",
-        result: "NOT RUN",
+        check: "A/B playtest: does \"1 star to the next rank\" make players play again?",
+        result: "1 REVIEWER · FULL TEST NOT RUN",
         variant: "progress",
       },
     ],
     notCheckedYet:
-      "Not checked yet: live deployed app URL, A/B playtest with real players, and partner review.",
+      "Not checked yet: a hosted public URL (the game runs locally with the setup steps) and an A/B playtest with more players.",
     footnote: "Results come from the public project record in is218-individual-game. Anything not run says so.",
   },
   whatsNext: {
     content:
-      "Run the A/B playtest with real players, deploy a live app URL, act on a classmate's review, and keep all checks green on every push.",
+      "Run the A/B playtest with more players, host the game at a public URL, and keep all checks green on every push.",
     aiNote:
       "How AI helped: I used Claude to search sources, draft planning docs and mockups, and write early prototype/API code, and Antigravity for the Flask rebuild, Strategy pattern refactor, security fixes, and tests. I made the product and architecture choices, and every result above comes from a check that actually ran.",
   },
@@ -185,7 +196,8 @@ export const customerStudioCaseStudy: CaseStudy = {
       href: "/is218-portfolio/",
     },
     { label: "Team repo [ADD]", href: "#", placeholder: true },
-    { label: "Live app [ADD]", href: "#", placeholder: true },
+    { label: "Change from peer review (PR #6)", href: "https://github.com/Jefferson2036-droid/is218-individual-game/pull/6" },
+    { label: "Try it: setup steps", href: "https://github.com/Jefferson2036-droid/is218-individual-game#run-it" },
   ],
   sections: [
     {
@@ -243,5 +255,93 @@ export const customerStudioCaseStudy: CaseStudy = {
   whatsNext: {
     content:
       "Form the team, agree on the simulated customer workflow and stack, define my individual slice, and build and verify the first working milestone.",
+  },
+};
+
+
+export const portfolioCaseStudy: CaseStudy = {
+  slug: "portfolio",
+  title: "This portfolio",
+  eyebrow: "CASE STUDY · PORTFOLIO · IS218, FALL 2026",
+  summary:
+    "A portfolio built from real job-posting research, so a reviewer can quickly find evidence that I can do the work.",
+  role: "Solo: research, decisions, checks (AI-assisted build)",
+  stack: "Next.js (static export), GitHub Pages, Playwright checks, GitHub Actions",
+  status: "Finished · peer reviewed",
+  links: [
+    { label: "Code (GitHub)", href: "https://github.com/Jefferson2036-droid/is218-portfolio" },
+    { label: "Career research site", href: "https://jefferson2036-droid.github.io/is218-portfolio/" },
+    { label: "Peer review issue #4", href: "https://github.com/Jefferson2036-droid/is218-portfolio/issues/4" },
+    { label: "Project record", href: "https://github.com/Jefferson2036-droid/is218-portfolio/blob/main/docs/project-record.md" },
+    { label: "Résumé (PDF)", href: `${BASE_PATH}/resume.pdf` },
+  ],
+  sections: [
+    {
+      number: "01",
+      heading: "Problem",
+      content: [
+        "Target role: Forward Deployed Software Engineer (Palantir's new-grad posting). One responsibility from that posting: embed with a customer's team and own a problem from start to finish.",
+        "Nearer term: JPMorganChase's 2027 Data & AI summer internship, which fits my December 2027 graduation and asks for building data and AI solutions under governance and privacy rules.",
+        "The problem: a reviewer has about a minute to decide whether I can do that kind of work, so the site has to show proof fast, not just list skills.",
+      ],
+    },
+    {
+      number: "02",
+      heading: "Who it was for",
+      content: [
+        "An early-career reviewer for applied data and AI roles in any industry. I compared this with an engineering lead at one AI company and chose the broader reader to keep my options open.",
+      ],
+    },
+    {
+      number: "03",
+      heading: "What I built",
+      content: [
+        "I built two layouts from the same content and compared them: \"Featured story\" (one big case study first) and \"Two areas\" (data and AI in business next to customer-facing builds). I chose Two areas because a reviewer sees both sides of my work in one glance. The other layout is archived.",
+      ],
+      bullets: [
+        "Case studies with the same five headings every time, so a reviewer always knows where to look.",
+        "A \"what these roles ask for, and my proof\" table where every skill links to evidence, and skills I don't have yet say Learning.",
+        "My TD Bank experience as real-world responsibility, plus my résumé, GitHub and LinkedIn on every page.",
+        "Automated phone-width, keyboard-focus and link checks that run before every deploy.",
+      ],
+    },
+    {
+      number: "04",
+      heading: "How I checked it",
+      content: [],
+    },
+    {
+      number: "05",
+      heading: "Peer review: issue, change, retry",
+      content: [
+        "Task I gave my classmate Sarosh, without coaching: find my game project, its code, my résumé and my LinkedIn.",
+        "What happened: he found Arena Climb, its code and my LinkedIn, but the résumé link was still a placeholder (issue #4).",
+        "What I changed: I added my résumé as a PDF (phone number removed) so the header, footer, homepage and About links open it, and I replaced the About placeholder with my own introduction.",
+        "Retry: Sarosh repeats the same task and records the result on issue #4.",
+      ],
+    },
+    {
+      number: "06",
+      heading: "What's next",
+      content: [],
+    },
+  ],
+  checks: {
+    rows: [
+      { check: "No sideways scrolling at 375 px and desktop width (every page)", result: "PASSED · EVERY DEPLOY", variant: "done" },
+      { check: "Keyboard focus visible on every link and button", result: "PASSED · EVERY DEPLOY", variant: "done" },
+      { check: "Internal links (including the résumé PDF)", result: "PASSED · EVERY DEPLOY", variant: "done" },
+      { check: "Classmate review (issue #4) and résumé fix", result: "DONE", variant: "done" },
+      { check: "My own check on a real phone", result: "NOT RUN", variant: "progress" },
+    ],
+    notCheckedYet:
+      "Not checked yet: a check on my own phone. LinkedIn blocks automated link checks, so that link was opened by hand.",
+    footnote: "Results come from the deploy runs and project record in is218-portfolio. Anything not run says so.",
+  },
+  whatsNext: {
+    content:
+      "Fill in the Customer Studio case study with my real contribution once my team's work exists, and add a real photo.",
+    aiNote:
+      "How AI helped: I used Claude to compare job postings, lay out options and draft documents and mockups, and Antigravity to build the site and its checks. I picked the direction, reader, layout, voice and what to show, and checked the results on the live site.",
   },
 };

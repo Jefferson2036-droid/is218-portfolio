@@ -7,6 +7,7 @@ const PAGES = [
   { name: "About", path: `${BASE_PATH}/about/` },
   { name: "Arena Climb case study", path: `${BASE_PATH}/work/arena-climb/` },
   { name: "Customer Studio case study", path: `${BASE_PATH}/work/customer-studio/` },
+  { name: "Portfolio case study", path: `${BASE_PATH}/work/portfolio/` },
   { name: "Archived Layout A", path: `${BASE_PATH}/option-a/` },
 ];
 
@@ -132,17 +133,19 @@ test.describe("Portfolio site integrated checks", () => {
     await expect(page.locator("aside[aria-label='Archived layout option']")).toBeVisible();
 
     // Both case studies use the required heading order and have Links + Not checked yet
-    for (const slug of ["arena-climb", "customer-studio"]) {
+    for (const slug of ["arena-climb", "customer-studio", "portfolio"]) {
       await page.goto(`${BASE_PATH}/work/${slug}/`, { waitUntil: "networkidle" });
       const headings = await page.locator("main h2").allTextContents();
-      expect(headings).toEqual([
+      const required = [
         "Links",
         "Problem",
         "Who it was for",
         "What I built",
         "How I checked it",
         "What's next",
-      ]);
+      ];
+      // Required headings appear in order; a peer-review section may sit before "What's next"
+      expect(headings.filter((h) => required.includes(h))).toEqual(required);
       await expect(page.locator("main")).toContainText("Not checked yet:");
     }
   });

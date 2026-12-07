@@ -79,7 +79,7 @@ export const profile: ProfileData = {
     },
     {
       title: "Building Arena Climb",
-      description: "Integrated build done: dashboard and account maintenance, 62 tests passing",
+      description: "Integrated build done: dashboard and account maintenance, 63 tests passing",
     },
     {
       title: "Customer Studio (team)",

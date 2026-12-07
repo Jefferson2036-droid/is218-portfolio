@@ -239,7 +239,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({ caseStudy }) => {
                 )}
 
                 {/* Section 05 What's next */}
-                {section.number === "05" && (
+                {section.heading === "What's next" && (
                   <div className="flex flex-col gap-4">
                     <p className="m-0">{caseStudy.whatsNext.content}</p>
                     {caseStudy.whatsNext.aiNote && (
