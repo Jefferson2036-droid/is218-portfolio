@@ -1,5 +1,28 @@
 # Project record
 
+## Review 4 — Improve and Hand Off
+- **Live site:** [https://jefferson2036-droid.github.io/is218-portfolio/site/](https://jefferson2036-droid.github.io/is218-portfolio/site/) · **Résumé:** [https://jefferson2036-droid.github.io/is218-portfolio/site/resume.pdf](https://jefferson2036-droid.github.io/is218-portfolio/site/resume.pdf) · **About:** [https://jefferson2036-droid.github.io/is218-portfolio/site/about/](https://jefferson2036-droid.github.io/is218-portfolio/site/about/)
+- **Peer review issue:** [#4 Peer review – résumé link is still a placeholder](https://github.com/Jefferson2036-droid/is218-portfolio/issues/4) (opened by classmate Sarosh Aboobakker, 2026-12-06)
+- **Automated checks:** phone-width, keyboard-focus and internal-link checks (`npm run check`) run before every Pages deploy; see the latest deploy run in [Actions](https://github.com/Jefferson2036-droid/is218-portfolio/actions).
+
+### What the reviewer did and what I changed
+| | |
+|---|---|
+| Task given | Find my game project, its code, my résumé and my LinkedIn. No coaching. |
+| What happened | Found Arena Climb, opened its GitHub repository and opened my LinkedIn. Could not open a résumé because the link was still a placeholder. Did not test on a phone. |
+| Their suggestion | Replace the placeholder with a working résumé link, or say clearly that it is coming soon. |
+| My decision | **Act.** A reviewer has to be able to open my résumé; this was also a completion gap in my Review 3 feedback. |
+| Change | Added my résumé as a PDF (phone number removed; city, email and LinkedIn kept). The header, footer, homepage and About links now open it. I also replaced the About placeholder with my own introduction. |
+| Check | `npm run check` (links, keyboard focus, 375 px and desktop overflow) passes in the deploy run; résumé link returns the PDF on the live site. |
+| Retry | Waiting for Sarosh to repeat the same task and comment on issue #4. |
+
+### Reviewing a classmate
+I reviewed Sarosh Aboobakker's portfolio and his Bench & Bolt project in return, using his task list, and opened issues on his repositories.
+
+**Changed:** Résumé PDF and my own About introduction are live.
+**Checked:** Deploy checks green; résumé link opens on the live site.
+**Next:** Sarosh comments on his retry; update the Customer Studio case study as my team's work finishes.
+
 ## Review 3 — Integrated Build
 - **Live site:** https://jefferson2036-droid.github.io/is218-portfolio/site/ (updated on merge to `main`)
 - **Pull request:** [#3 Review 3: integrated build](https://github.com/Jefferson2036-droid/is218-portfolio/pull/3)

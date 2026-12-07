@@ -99,7 +99,7 @@ export const profile: ProfileData = {
     eyebrow: "ABOUT",
     title: "From the bank counter to building data and AI tools.",
     intro:
-      "I study Business Information Systems at NJIT and work as an Associate Banker at TD Bank. Both teach me the same thing: start with the person in front of you, get the details right, and be clear about what you checked. [Write the rest in your own words.]",
+      "Hello, my name is Jefferson Rodas. I am currently a student at NJIT with a passion for creating business solutions.",
     tools: "Python · SQL · Excel (PivotTables) · Git & GitHub · Flask · Next.js · Bloomberg terminal",
     learningNext: "Machine-learning basics · a cloud data tool (AWS, Databricks or Snowflake) · building with LLMs",
     languages: "English · Spanish (fluent)",
