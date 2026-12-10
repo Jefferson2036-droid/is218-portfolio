@@ -179,49 +179,51 @@ export const arenaClimbCaseStudy: CaseStudy = {
 
 export const customerStudioCaseStudy: CaseStudy = {
   slug: "customer-studio",
-  title: "Customer Studio (team)",
-  eyebrow: "CASE STUDY · CUSTOMER-FACING BUILDS · STARTING",
+  title: "Bench & Bolt service desk (team)",
+  eyebrow: "CASE STUDY · CUSTOMER-FACING BUILDS · GROUP CUSTOMER STUDIO, IS218",
   summary:
-    "Team workflow project addressing how a simulated customer's request moves into a coordinator queue and handoff.",
-  role: "Planned: workflow integration and automated checks (planned)",
-  stack: "To be decided once the team forms [ADD]",
-  status: "Starting — team forming",
+    "A staff tool for a bike repair shop: enter a repair request, find it in one queue, and move it through the agreed steps to handoff, with a record of who did what.",
+  role: "Team of two with Sarosh Aboobakker. I built the service desk dashboard, staff sign-in and activity log, and reviewed Sarosh's workflow.",
+  stack: "Python, Flask, SQLite, Jinja templates, CSS, pytest, Playwright (my review), GitHub Actions",
+  status: "Working · 35 tests passing · classmate retry pending",
   links: [
-    {
-      label: "Portfolio repo",
-      href: "https://github.com/Jefferson2036-droid/is218-portfolio",
-    },
-    {
-      label: "Career research site",
-      href: "/is218-portfolio/",
-    },
-    { label: "Team repo [ADD]", href: "#", placeholder: true },
-    { label: "Change from peer review (PR #6)", href: "https://github.com/Jefferson2036-droid/is218-individual-game/pull/6" },
-    { label: "Try it: setup steps", href: "https://github.com/Jefferson2036-droid/is218-individual-game#run-it" },
+    { label: "Team repo (code)", href: "https://github.com/SaroshAboobakker/repair-shop-studio" },
+    { label: "Try it: setup steps and demo logins", href: "https://github.com/SaroshAboobakker/repair-shop-studio#how-to-run-the-application" },
+    { label: "Project record", href: "https://github.com/SaroshAboobakker/repair-shop-studio/blob/main/PROJECT-RECORD.md" },
+    { label: "My dashboard (PR #2, reviewed by Sarosh)", href: "https://github.com/SaroshAboobakker/repair-shop-studio/pull/2" },
+    { label: "Classmate review (issue #3)", href: "https://github.com/SaroshAboobakker/repair-shop-studio/issues/3" },
+    { label: "Change from that review (PR #4)", href: "https://github.com/SaroshAboobakker/repair-shop-studio/pull/4" },
+    { label: "Test run and setup steps (PR #5)", href: "https://github.com/SaroshAboobakker/repair-shop-studio/pull/5" },
   ],
   sections: [
     {
       number: "01",
       heading: "Problem",
       content: [
-        "When a customer submits a request, teams need a clear, trackable path from the initial intake to a coordinator queue and final handoff so requests do not get lost or stalled.",
+        "Our simulated customer, Maya Chen, runs Bench & Bolt, a fictional neighborhood bike repair shop. Repair requests arrive as paper notes and messages, so the coordinator can't see what is waiting, what was accepted, or who handled it.",
+        "She needs one place to enter a request, see it in a queue, decide on it, and hand it off, without promising a booking or a payment she hasn't made.",
       ],
     },
     {
       number: "02",
       heading: "Who it was for",
       content: [
-        "A simulated customer submitting a request, and the coordinator or delivery team managing the queue and handoff.",
+        "Shop staff at the front desk and the coordinator who decides on repairs. We chose staff intake over a public rider form: it covers the whole workflow with one role and avoids protecting staff actions from the public.",
       ],
     },
     {
       number: "03",
       heading: "What I built",
       content: [
-        "Nothing is built yet (status: Starting, team forming). No teammates, stories, or results are listed before the team agrees on them.",
+        "Sarosh built the first version: the intake form, the queue, the status rules (Pending review → Accepted or Declined, Accepted → Completed) and the SQLite storage, using the Repository pattern. I joined, wrote the team plan, and built the part a shop employee actually works in.",
+        "I mocked up three dashboard directions (split view, status columns, and a shop-floor overview) and chose the split \"service desk\": the queue on the left and the selected request on the right, so the coordinator can review and decide without leaving the page.",
       ],
       bullets: [
-        "Planned role (planned): contribute to the simulated customer request -> coordinator queue -> handoff workflow and write automated checks for my part once the team forms and picks the stack.",
+        "Staff sign-in with three fictional profiles (no sign-up page); passwords stored only as hashes, every page behind sign-in, and a check on every form.",
+        "Queue with search and status filters, a progress bar per request, and only the buttons the current status allows.",
+        "Activity log that saves who created a request and who changed its status; a refused change adds nothing.",
+        "21 new tests (35 total), a GitHub Actions test run, and setup steps with one task for a new person.",
+        "Customer change request (a Needs Follow-up flag): I estimated the data, screen and test changes and we deferred it, because the customer kit says not to add new scope during the finishing week.",
       ],
     },
     {
@@ -231,30 +233,38 @@ export const customerStudioCaseStudy: CaseStudy = {
     },
     {
       number: "05",
+      heading: "Peer review: issue, change, retry",
+      content: [
+        "Task given to a classmate outside our team (Mo), without coaching: sign in as the front desk, enter a city-bike brake repair, try a blank entry, accept and complete it, try to complete a pending one, and restart.",
+        "What happened: the workflow worked, but the plan called intake a coordinator job while the login was front desk, so it wasn't clear the front desk could do it (issue #3).",
+        "What we changed: the plan now says the coordinator is a job, not a permission, and all three profiles can do every coordinator task (PR #4).",
+        "Retry: Mo rereads the plan and comments on issue #3. Not done yet.",
+      ],
+    },
+    {
+      number: "06",
       heading: "What's next",
       content: [],
     },
   ],
   checks: {
     rows: [
-      {
-        check: "Team formation and shared workflow scope",
-        result: "STARTING",
-        variant: "progress",
-      },
-      {
-        check: "Automated checks for customer request, queue, and handoff",
-        result: "NOT RUN",
-        variant: "progress",
-      },
+      { check: "Automated tests (pytest), fresh clone of main", result: "35 PASSED", variant: "done" },
+      { check: "Sarosh's review of my dashboard: sign in, create, accept, complete, blank refused, restart", result: "PASSED (PR #2)", variant: "done" },
+      { check: "My review of Sarosh's workflow: browser walkthrough, Pending → Completed refused, restart", result: "PASSED", variant: "done" },
+      { check: "Classmate review (issue #3) and fix (PR #4)", result: "FIX MADE · RETRY PENDING", variant: "progress" },
+      { check: "GitHub Actions test run", result: "ADDED · FIRST RUN PENDING", variant: "progress" },
+      { check: "Final acceptance with the simulated customer", result: "NOT RUN", variant: "progress" },
     ],
     notCheckedYet:
-      "Not checked yet: no application code, tests, or live deployment exist yet because the team is still forming.",
-    footnote: "Status is reported directly from the current project state. Nothing is invented or claimed ahead of time.",
+      "Not checked yet: the classmate's retry, the first GitHub Actions run, and the final simulated-customer acceptance. The Needs Follow-up flag is deferred, not built.",
+    footnote: "Results come from the team repo's project record, pull request reviews and issue #3. Maya Chen is a simulated customer (AI role-play), not a real client.",
   },
   whatsNext: {
     content:
-      "Form the team, agree on the simulated customer workflow and stack, define my individual slice, and build and verify the first working milestone.",
+      "Finish the classmate's retry, build the deferred Needs Follow-up flag, limit repeated wrong passwords, and give each person a private password instead of public demo logins.",
+    aiNote:
+      "How AI helped: I used Claude to compare layouts, draft code, tests and documentation, and run checks. I chose the design and scope, decided to defer the change request, and checked the results.",
   },
 };
 

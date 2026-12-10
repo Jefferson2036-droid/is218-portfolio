@@ -32,8 +32,8 @@ export const proofStrip: ProofStripData = {
     },
     {
       skill: "Working with the people who use it",
-      proof: "TD Bank customer consultations; Customer Studio (starting, team forming)",
-      proofLink: "/about/",
+      proof: "TD Bank customer consultations; Bench & Bolt service desk built with a teammate, reviewed by a classmate",
+      proofLink: "/work/customer-studio/",
       status: "SHOWN",
       variant: "done",
     },

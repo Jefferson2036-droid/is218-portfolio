@@ -82,8 +82,8 @@ export const profile: ProfileData = {
       description: "Integrated build done: dashboard and account maintenance, 63 tests passing",
     },
     {
-      title: "Customer Studio (team)",
-      description: "Starting (team forming): simulated customer request, coordinator queue and handoff workflow",
+      title: "Bench & Bolt service desk (team)",
+      description: "Working: staff dashboard, sign-in and activity log for a repair-shop queue; 35 tests passing",
     },
   ],
   tdResponsibility: {

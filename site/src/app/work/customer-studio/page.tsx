@@ -3,9 +3,9 @@ import { CaseStudyView } from "@/components/CaseStudyView";
 import { customerStudioCaseStudy } from "@/content/case-studies";
 
 export const metadata = {
-  title: "Customer Studio (team) – Case Study | Jefferson Rodas",
+  title: "Bench & Bolt Service Desk (team) – Case Study | Jefferson Rodas",
   description:
-    "A workflow agreed with a customer; in progress.",
+    "A staff tool for a bike repair shop: enter a repair request, find it in one queue, and move it through the agreed steps to handoff.",
 };
 
 export default function CustomerStudioPage() {
