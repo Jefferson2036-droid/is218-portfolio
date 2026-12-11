@@ -185,7 +185,7 @@ export const customerStudioCaseStudy: CaseStudy = {
     "A staff tool for a bike repair shop: enter a repair request, find it in one queue, and move it through the agreed steps to handoff, with a record of who did what.",
   role: "Team of two with Sarosh Aboobakker. I built the service desk dashboard, staff sign-in and activity log, and reviewed Sarosh's workflow.",
   stack: "Python, Flask, SQLite, Jinja templates, CSS, pytest, Playwright (my review), GitHub Actions",
-  status: "Working · 35 tests passing · classmate retry pending",
+  status: "Working · 35 tests passing · classmate reviewed and retried",
   links: [
     { label: "Team repo (code)", href: "https://github.com/SaroshAboobakker/repair-shop-studio" },
     { label: "Try it: setup steps and demo logins", href: "https://github.com/SaroshAboobakker/repair-shop-studio#how-to-run-the-application" },
@@ -238,7 +238,7 @@ export const customerStudioCaseStudy: CaseStudy = {
         "Task given to a classmate outside our team (Mo), without coaching: sign in as the front desk, enter a city-bike brake repair, try a blank entry, accept and complete it, try to complete a pending one, and restart.",
         "What happened: the workflow worked, but the plan called intake a coordinator job while the login was front desk, so it wasn't clear the front desk could do it (issue #3).",
         "What we changed: the plan now says the coordinator is a job, not a permission, and all three profiles can do every coordinator task (PR #4).",
-        "Retry: Mo rereads the plan and comments on issue #3. Not done yet.",
+        "Retry: Mo reread the plan and confirmed the permissions question is resolved. He also got the app running on his own computer, but his browser disconnected before he could check the restart, so that part is covered by our own checks.",
       ],
     },
     {
@@ -252,17 +252,17 @@ export const customerStudioCaseStudy: CaseStudy = {
       { check: "Automated tests (pytest), fresh clone of main", result: "35 PASSED", variant: "done" },
       { check: "Sarosh's review of my dashboard: sign in, create, accept, complete, blank refused, restart", result: "PASSED (PR #2)", variant: "done" },
       { check: "My review of Sarosh's workflow: browser walkthrough, Pending → Completed refused, restart", result: "PASSED", variant: "done" },
-      { check: "Classmate review (issue #3) and fix (PR #4)", result: "FIX MADE · RETRY PENDING", variant: "progress" },
+      { check: "Classmate review (issue #3), fix (PR #4, reviewed by Sarosh) and retry", result: "RESOLVED", variant: "done" },
       { check: "GitHub Actions test run", result: "ADDED · FIRST RUN PENDING", variant: "progress" },
       { check: "Final acceptance with the simulated customer", result: "NOT RUN", variant: "progress" },
     ],
     notCheckedYet:
-      "Not checked yet: the classmate's retry, the first GitHub Actions run, and the final simulated-customer acceptance. The Needs Follow-up flag is deferred, not built.",
+      "Not checked yet: a classmate-run restart check in a browser (Mo's browser disconnected), the first GitHub Actions run, and the final simulated-customer acceptance. The Needs Follow-up flag is deferred, not built.",
     footnote: "Results come from the team repo's project record, pull request reviews and issue #3. Maya Chen is a simulated customer (AI role-play), not a real client.",
   },
   whatsNext: {
     content:
-      "Finish the classmate's retry, build the deferred Needs Follow-up flag, limit repeated wrong passwords, and give each person a private password instead of public demo logins.",
+      "Build the deferred Needs Follow-up flag, limit repeated wrong passwords, and give each person a private password instead of public demo logins.",
     aiNote:
       "How AI helped: I used Claude to compare layouts, draft code, tests and documentation, and run checks. I chose the design and scope, decided to defer the change request, and checked the results.",
   },
